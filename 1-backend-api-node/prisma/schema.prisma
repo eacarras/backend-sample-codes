@@ -1,0 +1,17 @@
+// Prisma schema (minimal demo) — demonstrates indexing & relations
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+generator client { provider = "prisma-client-js" }
+
+model Order {
+  id              String   @id @default(cuid())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  customerEmail   String   @db.Citext
+  amountCents     Int
+  currency        String   @default("USD")
+  status          String   @default("PENDING")
+  idempotencyKey  String?  @unique
+
+  @@index([customerEmail], map: "idx_order_email")
+  @@index([status, createdAt], map: "idx_order_status_created")
+}

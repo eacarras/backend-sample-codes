@@ -1,4 +1,4 @@
-# Fueled – Technical Samples (Aaron Carrasco)
+# Technical Samples (Aaron Carrasco)
 
 This package contains **separate, self‑contained submissions** showcasing my approach to backend APIs, database design & optimization, system architecture, automated testing, IaC, and data pipelines.
 
